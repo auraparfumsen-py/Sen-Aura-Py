@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sen Aura</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f0b0e;
+      --card:#111216;
+      --muted:#bdb7c7;
+      --accent:#b891ff;
+      --accent-2:#ffb199;
+      --glass: rgba(255,255,255,0.04);
+      --gold: #c9a34a;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #0c0810 0%, #0f0b12 40%, #0b0710 100%);
+      color:#eee;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px;
+    }
+
+    /* Intro / Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:32px;
+    }
+    .hero-card{
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      padding:36px;
+      box-shadow: 0 10px 30px rgba(2,2,8,0.55), inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .brand{
+      font-family: 'Playfair Display', serif;
+      font-size:42px;
+      letter-spacing:1px;
+      color:var(--accent);
+      margin:0 0 8px 0;
+    }
+    .subtitle{
+      color:var(--muted);
+      margin:0 0 18px;
+      font-size:15px;
+      max-width:54ch;
+      line-height:1.6;
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .btn{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#111;
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(184,132,255,0.12);
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    /* controls */
+    .controls{
+      display:flex;
+      gap:12px;
+      margin-bottom:18px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .search{
+      flex:1;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .search input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:rgba(255,255,255,0.02);
+      color:#fff;
+      outline:none;
+    }
+    .select, .chip{
+      padding:8px 10px;
+      border-radius:10px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:18px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+      transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
+      cursor:pointer;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 18px 50px rgba(2,2,8,0.6);
+    }
+    .thumb{
+      height:200px;
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:12px;
+      position:relative;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.06);
+      transition: transform .6s;
+    }
+    .card:hover .thumb img{ transform:scale(1.12); }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+    }
+    .name{
+      font-family:'Playfair Display', serif;
+      color:var(--accent);
+      font-size:18px;
+      margin:0 0 6px 0;
+    }
+    .brand-tag{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:8px;
+    }
+    .notes{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .note{
+      padding:6px 8px;
+      border-radius:999px;
+      font-size:12px;
+      background:rgba(255,255,255,0.03);
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .price{
+      margin-top:10px;
+      font-weight:700;
+      color:var(--gold);
+    }
+
+    /* modal CORREGIDO */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(0deg, rgba(2,2,8,0.7), rgba(2,2,8,0.85));
+      z-index:60;
+      padding:28px;
+      overflow-y: auto;
+    }
+    .modal{
+      width:min(980px,95%);
+      background:linear-gradient(180deg,#0b0610, #0f0813);
+      border-radius:16px;
+      padding:24px;
+      border:1px solid rgba(255,255,255,0.04);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:20px;
+      box-shadow:0 40px 120px rgba(2,2,8,0.7);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal .m-thumb{
+      border-radius:12px;
+      overflow:hidden;
+      height:420px;
+      background:#111;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .m-thumb img{ width:100%; height:100%; object-fit:cover; }
+    .m-body{ 
+      color:var(--muted); 
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .m-title{ font-family:'Playfair Display', serif; color:var(--accent); font-size:26px; margin:0 0 8px; }
+    .m-brand{ color:var(--muted); font-size:14px; margin-bottom:12px; }
+    .m-desc{ line-height:1.6; margin-bottom:12px; color:#ddd; }
+    .m-info{ display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; color:var(--muted); }
+    .chip-small{
+      padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.03); font-size:13px;
+    }
+    .close-x{ 
+      position:absolute; 
+      top:18px; 
+      right:22px; 
+      color:var(--muted); 
+      cursor:pointer; 
+      font-size:20px; 
+      z-index: 70;
+      background: rgba(0,0,0,0.5);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Botón volver atrás */
+    .back-btn{
+      background: var(--glass);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      align-self: flex-start;
+    }
+    .back-btn:hover{
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Contenedor del contenido desplazable */
+    .modal-content{
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    /* footer / taste */
+    .footer{
+      margin-top:28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      opacity:0.9;
+    }
+
+    /* responsive */
+    @media (max-width:1100px){
+      .grid{ grid-template-columns: repeat(3,1fr); }
+      .hero{ grid-template-columns:1fr; }
+      .hero .hero-card{ order:2 }
+    }
+    @media (max-width:800px){
+      .grid{ grid-template-columns: repeat(2,1fr); }
+      .hero{ gap:16px; padding-bottom:12px; }
+      .modal{ 
+        grid-template-columns: 1fr; 
+        max-height: 85vh;
+        padding: 20px;
+      }
+      .m-thumb{ height:280px; }
+      .modal-backdrop{ padding: 16px; }
+    }
+    @media (max-width:480px){
+      .grid{ grid-template-columns: 1fr; }
+      body{ padding:16px }
+      .brand{ font-size:32px }
+      .modal{ 
+        padding: 16px;
+        max-height: 80vh;
+      }
+      .m-thumb{ height: 200px; }
+      .m-title{ font-size: 22px; }
+    }
+    /* subtle decorative lines */
+    .hr{
+      height:1px; width:100%; background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.06));
+      margin:14px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-card">
+      <h1 class="brand">Sen Aura</h1>
+      <p class="subtitle">
+        Una colección boutique de perfumería íntima de 10 ml: cada aroma es una historia en miniatura. Ábrelo, inhala y deja que el recuerdo y el deseo se crucen.
+Atomizador: suave, preciso y pensado para cada momento.
+      </p>
+
+      <div class="controls">
+        <div class="search" style="min-width:220px">
+          <input id="search" placeholder="Buscar perfume o nota (ej. vainilla, ámbar)..." />
+        </div>
+
+        <select id="filter" class="select" style="width:170px">
+          <option value="all">Todas las casas</option>
+        </select>
+
+        <select id="sort" class="select" style="width:160px">
+          <option value="featured">Ordenar: Destacado</option>
+          <option value="az"> A → Z</option>
+          <option value="za"> Z → A</option>
+          <option value="note">Por nota superior (alfa)</option>
+        </select>
+
+        <button class="btn" id="surprise">Sorpréndeme</button>
+        <button class="btn ghost" id="reset">Reiniciar</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <p style="color:var(--muted); margin:0; font-size:14px">
+        Consejo: haz clic en cualquier perfume para ver su historia sensorial. Busca por notas (p. ej., "ámbar", "jazmín") o filtra por casa.
+      </p>
+
+      <div class="footer">
+        <div>Frascos de 10ml • Atomizador suave y eficaz • Packaging boutique</div>
+        <div style="opacity:.8">© Sen Aura — Miniaturas curadas</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;">
+      <!-- decorative card -->
+      <div style="width:360px; border-radius:14px; padding:18px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); box-shadow:0 12px 40px rgba(2,2,8,0.5);">
+        <div style="font-family:'Playfair Display', serif; color:var(--accent); font-size:22px; margin-bottom:8px">Menú olfativo</div>
+        <div style="color:var(--muted); font-size:14px; line-height:1.6">
+          Cada perfume se presenta como un plato principal, desde la salida hasta el final. Recorre entre brillantes entrantes cítricos, platos principales florales y cálidos postres ambarados.
+        </div>
+        <div style="margin-top:14px; display:grid; gap:8px;">
+          <div style="display:flex;gap:8px; align-items:center;"><span class="chip-small">Salida</span><span style="color:var(--muted)">Cítrico • Aldehídico • Brillante</span></div>
+          <div style="display:flex;gap:8px; align-items:center;"><span class="chip-small">Corazón</span><span style="color:var(--muted)">Floral • Especiado • Herbal</span></div>
+          <div style="display:flex;gap:8px; align-items:center;"><span class="chip-small">Base</span><span style="color:var(--muted)">Ámbar • Amaderado • Gourmand</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls above grid (small devices) -->
+  <div style="height:8px"></div>
+
+  <div id="catalog" class="grid">
+    <!-- Cards are injected by JS -->
+  </div>
+
+  <!-- Modal CORREGIDO -->
+  <div id="backdrop" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="m-thumb"><img id="m-img" src="" alt="Imagen del perfume"/></div>
+      <div class="m-body">
+        <div style="position:relative">
+          <div class="close-x" id="close">&times;</div>
+        </div>
+        <div class="modal-content">
+          <h2 id="m-title" class="m-title"></h2>
+          <div id="m-brand" class="m-brand"></div>
+          <p id="m-desc" class="m-desc"></p>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <div class="chip-small" id="m-top"></div>
+            <div class="chip-small" id="m-heart"></div>
+            <div class="chip-small" id="m-base"></div>
+          </div>
+
+          <div class="m-info">
+            <div class="chip-small">Frasco: 10ml</div>
+            <div class="chip-small">Atomizador: Suave y eficaz</div>
+            <div class="chip-small" id="m-proj">Proyección: Moderada</div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div style="color:var(--muted); font-size:14px; line-height:1.7" id="m-poetic"></div>
+        </div>
+        
+        <!-- Botón volver atrás -->
+        <button class="back-btn" id="back-btn">← Volver atrás</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Perfume data (20 items) con imágenes que coinciden con las descripciones */
+    const perfumes = [
+      {id:1, name:"Rosé Velvet", house:"Yara", top:"Rosa & Cítricos", heart:"Pétalos de Vainilla", base:"Almizcle Blanco", img:"https://picsum.photos/900/1200?blur=1&color=FFB6C1", featured:1,
+       desc:"Una rosa suave y gourmand que llega como un recuerdo cálido. Imagina tardes con pañuelos de seda y risas."},
+      {id:2, name:"Citrus Royale", house:"Erba Pura", top:"Bergamota", heart:"Flor de Naranjo", base:"Ámbar", img:"https://picsum.photos/900/1200?blur=1&color=FFD700", featured:1,
+       desc:"Una obertura cítrica brillante que eleva el espíritu—mañanas frescas y planes espontáneos capturados en aroma."},
+      {id:3, name:"Golden Reign", house:"Paco Rabanne", top:"Naranja Especiada", heart:"Azafrán", base:"Maderas Resinosas", img:"https://picsum.photos/900/1200?blur=1&color=FFA500", featured:1,
+       desc:"Un ámbar seguro y bañado por el sol—poder e indulgencia entrelazados en un aura dorada."},
+      {id:4, name:"Aqua Titan", house:"Invictus", top:"Pomelo", heart:"Acorde Marino", base:"Ámbar Gris", img:"https://picsum.photos/900/1200?blur=1&color=1E90FF", featured:0,
+       desc:"Una ráfaga marina: aire salado, adrenalina y el recuerdo de la libertad oceánica en un solo spray."},
+      {id:5, name:"Honey Seduction", house:"Scandal", top:"Naranja Sanguina", heart:"Gardenia Melosa", base:"Pachulí", img:"https://picsum.photos/900/1200?blur=1&color=F0E68C", featured:0,
+       desc:"Una tentación barroca—miel dulce y magnolia tejen una narrativa de atracción nocturna."},
+      {id:6, name:"Midnight Heel", house:"Good Girl", top:"Almendra", heart:"Jazmín Sambac", base:"Cacao", img:"https://picsum.photos/900/1200?blur=1&color=4B0082", featured:0,
+       desc:"Terciopelo y sombra: fuerza femenina con un guiño—clase y misterio en uno."},
+      {id:7, name:"Pink Sugar Bloom", house:"Yara Candy", top:"Algodón de Azúcar", heart:"Bayas", base:"Vainilla Cremosa", img:"https://picsum.photos/900/1200?blur=1&color=FF69B4", featured:0,
+       desc:"Nostalgia juguetona—azúcar, sonrisas y la emoción de ser joven y desinhibido."},
+      {id:8, name:"Navy Essence", house:"Jean Paul Gaultier", top:"Lavanda", heart:"Tonka", base:"Sándalo", img:"https://picsum.photos/900/1200?blur=1&color=000080", featured:0,
+       desc:"Un traje marinero impecable—lavanda fresca con una suavidad cálida e inesperada debajo."},
+      {id:9, name:"Metal Pulse", house:"Paco Rabanne", top:"Cáscara de Cítricos", heart:"Especias", base:"Aceite de Pachulí", img:"https://picsum.photos/900/1200?blur=1&color=C0C0C0", featured:0,
+       desc:"Moderno, metálico y electrizado—un ritmo urbano embotellado."},
+      {id:10, name:"Noir Élite", house:"YSL", top:"Pimienta Negra", heart:"Oud", base:"Vainilla Cremosa", img:"https://picsum.photos/900/1200?blur=1&color=2F4F4F", featured:1,
+       desc:"Glamour oscuro—especias y maderas que susurran sobre salones exclusivos y conversaciones tardías."},
+      {id:11, name:"Royal Bloom", house:"Carolina Herrera", top:"Flor de Naranjo", heart:"Tuberosa", base:"Almizcle", img:"https://picsum.photos/900/1200?blur=1&color=FFF8DC", featured:0,
+       desc:"Una floral majestuosa—suave pero autoritaria, como una camisa blanca perfecta al atardecer."},
+      {id:12, name:"Velvet Oud", house:"Tom Ford", top:"Azafrán", heart:"Resina de Oud", base:"Almizcle Negro", img:"https://picsum.photos/900/1200?blur=1&color=800020", featured:1,
+       desc:"Oscuridad suntuosa—incienso, terciopelo y la nostalgia de bazares lejanos."},
+      {id:13, name:"Green Library", house:"Hermès", top:"Galbanum", heart:"Hen", base:"Cedro", img:"https://picsum.photos/900/1200?blur=1&color=2E8B57", featured:0,
+       desc:"Un paseo literario—páginas verdes, sol en la ventana y estanterías de madera."},
+      {id:14, name:"La Nuit Bloom", house:"Dior", top:"Limón Siciliano", heart:"Iris", base:"Cuero", img:"https://picsum.photos/900/1200?blur=1&color=483D8B", featured:0,
+       desc:"Refinamiento en luz tenue—cítricos limpios que se abren en iris polvoriento y la comodidad del cuero."},
+      {id:15, name:"Amber Atelier", house:"Gucci", top:"Ralladura Cítrica", heart:"Resina de Ámbar", base:"Vetiver", img:"https://picsum.photos/900/1200?blur=1&color=D2691E", featured:0,
+       desc:"Un ámbar artesanal—sol caminado y acabados hechos a mano."},
+      {id:16, name:"Fleur de Nuit", house:"Lancôme", top:"Acorde de Pera", heart:"Rosa", base:"Praliné", img:"https://picsum.photos/900/1200?blur=1&color=E6E6FA", featured:0,
+       desc:"Un postre romántico—fruta fresca y rosa, justo la indulgencia necesaria."},
+      {id:17, name:"Urban Vetiver", house:"Prada", top:"Jengibre", heart:"Vetiver", base:"Tonka", img:"https://picsum.photos/900/1200?blur=1&color=696969", featured:0,
+       desc:"Mínimo y afilado—un aroma arquitectónico para mañanas de concreto."},
+      {id:18, name:"Twisted Flower", house:"Viktor&Rolf", top:"Aldehídos", heart:"Tuberosa", base:"Pachulí", img:"https://picsum.photos/900/1200?blur=1&color=DA70D6", featured:1,
+       desc:"Perversidad juguetona—decadencia floral con un giro irónico."},
+      {id:19, name:"Blue Caravan", house:"Bvlgari", top:"Mandarina", heart:"Jazmín", base:"Ámbar Gris", img:"https://picsum.photos/900/1200?blur=1&color=87CEEB", featured:0,
+       desc:"Brisa mediterránea—sol, mercados y el recuerdo de la sal marina."},
+      {id:20, name:"Quiet Creed", house:"Creed", top:"Hierbaluisa", heart:"Iris", base:"Almizcle", img:"https://picsum.photos/900/1200?blur=1&color=F5F5F5", featured:0,
+       desc:"Un susurro elegante—lujo discreto y la confianza de la modestia."}
+    ];
+
+    // populate filter select
+    const filterEl = document.getElementById('filter');
+    const houses = ['all', ...Array.from(new Set(perfumes.map(p=>p.house)))];
+    houses.forEach(h=>{
+      const opt = document.createElement('option'); opt.value=h; opt.textContent = h;
+      filterEl.appendChild(opt);
+    });
+
+    const grid = document.getElementById('catalog');
+    const search = document.getElementById('search');
+    const sortEl = document.getElementById('sort');
+    const surprise = document.getElementById('surprise');
+    const reset = document.getElementById('reset');
+
+    function makeCard(p){
+      const c = document.createElement('div'); c.className='card';
+      c.dataset.id = p.id;
+      c.innerHTML = `
+        <div>
+          <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
+          <div class="meta">
+            <div>
+              <h3 class="name">${p.name}</h3>
+              <div class="brand-tag">${p.house}</div>
+            </div>
+            <div class="price">10ml</div>
+          </div>
+          <div style="color:var(--muted); font-size:13px">${p.desc}</div>
+          <div class="notes">
+            <div class="note">${p.top.split(' ')[0]}</div>
+            <div class="note">${p.heart.split(' ')[0]}</div>
+            <div class="note">${p.base.split(' ')[0]}</div>
+          </div>
+        </div>
+      `;
+      c.addEventListener('click', ()=> openModal(p));
+      return c;
+    }
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(p=> grid.appendChild(makeCard(p)));
+    }
+    // initial render: featured first
+    const initial = [...perfumes].sort((a,b)=> (b.featured - a.featured) || (a.name.localeCompare(b.name)));
+    render(initial);
+
+    // search + filter + sort
+    function applyFilters(){
+      const q = search.value.trim().toLowerCase();
+      const house = filterEl.value;
+      let list = perfumes.filter(p=>{
+        const hay = (p.name+' '+p.house+' '+p.top+' '+p.heart+' '+p.base+' '+p.desc).toLowerCase();
+        const passQ = q ? hay.includes(q) : true;
+        const passH = (house==='all') ? true : p.house === house;
+        return passQ && passH;
+      });
+
+      const sortVal = sortEl.value;
+      if(sortVal==='az') list.sort((a,b)=>a.name.localeCompare(b.name));
+      else if(sortVal==='za') list.sort((a,b)=>b.name.localeCompare(b.name));
+      else if(sortVal==='note') list.sort((a,b)=> (a.top||'').localeCompare(b.top||''));
+      else list.sort((a,b)=> (b.featured - a.featured) || a.name.localeCompare(b.name));
+
+      render(list);
+    }
+
+    search.addEventListener('input', applyFilters);
+    filterEl.addEventListener('change', applyFilters);
+    sortEl.addEventListener('change', applyFilters);
+    reset.addEventListener('click', ()=>{
+      search.value=''; filterEl.value='all'; sortEl.value='featured'; render(initial);
+    });
+
+    surprise.addEventListener('click', ()=>{
+      const r = perfumes[Math.floor(Math.random()*perfumes.length)];
+      openModal(r);
+    });
+
+    // modal controls
+    const backdrop = document.getElementById('backdrop');
+    const close = document.getElementById('close');
+    const backBtn = document.getElementById('back-btn');
+
+    function openModal(p){
+      document.getElementById('m-img').src = p.img;
+      document.getElementById('m-title').textContent = p.name;
+      document.getElementById('m-brand').textContent = p.house + " • " + "Miniatura 10ml";
+      document.getElementById('m-desc').textContent = p.desc;
+      document.getElementById('m-top').textContent = "Salida: " + p.top;
+      document.getElementById('m-heart').textContent = "Corazón: " + p.heart;
+      document.getElementById('m-base').textContent = "Base: " + p.base;
+      document.getElementById('m-poetic').textContent = poeticCopy(p);
+      backdrop.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      
+      // Enfocar el modal para accesibilidad
+      setTimeout(() => {
+        backdrop.focus();
+      }, 100);
+    }
+    
+    function closeModal(){
+      backdrop.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    
+    close.addEventListener('click', closeModal);
+    backBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e)=> { 
+      if(e.target === backdrop) closeModal(); 
+    });
+
+    // poetic marketing descriptions builder
+    function poeticCopy(p){
+      const lines = [
+        `Cierra los ojos. ${p.name} se abre como un recuerdo: el primer rayo de sol sobre la seda, el susurro de un corredor secreto, o la risa que cambia tu noche.`,
+        `Notas de salida: ${p.top}. Llegan brillantes e inmediatas—el apretón de manos, la mirada.`,
+        `Notas de corazón: ${p.heart}. Esta es la conversación, lenta y reveladora, donde el carácter se despliega.`,
+        `Notas de base: ${p.base}. El eco que permanece—calidez, confianza y la firma invisible que la gente recuerda.`,
+        `Perfecto para: momentos en los que quieres ser recordado—una salida nocturna, una declaración sutil, un tesoro de bolsillo para revivir.`,
+        `Frasco: 10ml — atomizador suave y preciso; diseñado para bolsillos, viajes y aquellos que coleccionan aromas como recuerdos.`
+      ];
+      return lines.join("\n\n");
+    }
+
+    // keyboard escape
+    document.addEventListener('keydown', (e)=>{ 
+      if(e.key === 'Escape') closeModal(); 
+    });
+
+  </script>
+</body>
+</html>
